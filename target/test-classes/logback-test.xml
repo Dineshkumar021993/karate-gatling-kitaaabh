@@ -1,0 +1,21 @@
+<configuration>
+    <!-- Define an appender to log into a file -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>src/test/resources/conf/gatling-testcaselogs.log</file>
+        <append>true</append>
+
+        <!-- Rolling policy: Creates new log files when size exceeds 10MB -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>src/test/resources/conf/gatling-test-%d{yyyy-MM-dd}.%i.json</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+
+        <!-- JSON Encoder -->
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <!-- Set logging level (No Console Output) -->
+    <root level="debug">
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>

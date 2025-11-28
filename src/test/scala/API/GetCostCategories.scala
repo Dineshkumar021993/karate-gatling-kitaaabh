@@ -1,0 +1,29 @@
+package API
+
+import io.gatling.core.Predef._
+import io.gatling.http.Predef._
+
+class GetCostCategories extends Simulation {
+  
+  // Global configuration
+  val baseUrl = "https://devapi.finsights.biz"
+  val concurrentUsers = 50
+  val httpProtocol = http.baseUrl(baseUrl)
+  val scn = scenario("GetCostCategories")
+    .exec(
+      http("GetCostCategories")
+        .get("/finsightsorgandmastersmanagementapi/v1/cost-categories")
+        .header("X-Organization-ID", "270010")
+        .check(status.is(200))
+    )
+  setUp(
+    scn.inject(
+      constantConcurrentUsers(concurrentUsers) during (70)
+    )
+  ).protocols(httpProtocol).throttle(
+    reachRps(50) in (10),
+    holdFor(15),
+    jumpToRps(20),
+    holdFor(10)
+  )
+}
